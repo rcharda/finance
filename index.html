@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portail Subventions — Aides non remboursables pour tous : particuliers, associations, PME</title>
+<meta name="description" content="Particuliers, associations, TPE/PME et entreprises familiales : simulez, demandez et suivez vos subventions non remboursables.">
+<style>
+:root{
+  --navy:#0b1f4b; --blue:#1d4ed8; --sky:#e8f0ff; --gold:#f5b700; --ink:#0f172a;
+  --muted:#5b6785; --line:#e3e8f4; --bg:#f7f9fd; --white:#fff; --ok:#0f9d6a; --err:#d92d4b;
+  --radius:16px; --shadow:0 10px 30px rgba(11,31,75,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-decoration:none}
+.container{width:min(1140px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.2;color:var(--navy);margin:0 0 .5em}
+h1{font-size:clamp(2rem,4.4vw,3.3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+p{margin:0 0 1em}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-block;background:var(--sky);color:var(--blue);font-weight:600;font-size:.82rem;padding:.35rem .8rem;border-radius:99px;margin-bottom:1rem}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--navy);font-size:1.1rem}
+.brand svg{width:34px;height:34px}
+.nav-links{display:flex;gap:1.4rem;align-items:center}
+.nav-links a{color:var(--ink);font-weight:500;font-size:.95rem}
+.nav-links a.active{color:var(--blue)}
+.nav-actions{display:flex;gap:.6rem;align-items:center}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+@media(max-width:860px){
+  .burger{display:block}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;border-bottom:1px solid var(--line);align-items:flex-start}
+  .nav-links.open{display:flex}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.3rem;border-radius:12px;font-weight:600;border:1.5px solid transparent;cursor:pointer;font-size:.95rem;transition:.2s;font-family:inherit}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(29,78,216,.28)}
+.btn-primary:hover{background:#1639b0;transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{filter:brightness(.95)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-lg{padding:.95rem 1.7rem;font-size:1.02rem}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0b1f4b 0%,#12338a 60%,#1d4ed8 100%);color:#fff;position:relative;overflow:hidden}
+.hero h1{color:#fff}
+.hero .eyebrow{background:rgba(255,255,255,.14);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding:4.5rem 0}
+.hero p.lead{font-size:1.15rem;color:#d6e0ff;max-width:560px}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.hero-stats span{font-size:.85rem;color:#c3d1ff}
+.hero img{width:100%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.25))}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:3rem 0}}
+
+/* sections */
+section.block{padding:4.5rem 0}
+.center{text-align:center}
+.section-head{max-width:680px;margin:0 auto 2.6rem;text-align:center}
+.grid{display:grid;gap:1.4rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.card .ico{width:54px;height:54px;border-radius:14px;background:var(--sky);display:grid;place-items:center;margin-bottom:1rem}
+.card .ico svg{width:30px;height:30px}
+.card h3{font-size:1.1rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.steps{counter-reset:s;display:grid;gap:1rem}
+.step{display:flex;gap:1rem;align-items:flex-start}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.logos{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;opacity:.75;font-weight:700;color:var(--muted)}
+.cta-band{background:var(--navy);color:#fff;border-radius:24px;padding:3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.cta-band h2{color:#fff;margin:0}
+.tag{display:inline-block;background:var(--sky);color:var(--blue);padding:.2rem .6rem;border-radius:8px;font-size:.78rem;font-weight:600}
+
+/* footer */
+.site-footer{background:#08153a;color:#b6c3ea;padding:3rem 0 1.5rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+.site-footer a{color:#b6c3ea;display:block;margin:.3rem 0}
+.site-footer h4{color:#fff;margin:0 0 .6rem}
+.site-footer small{display:block;margin-top:2rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr}}
+
+/* forms */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem;color:var(--navy)}
+input,select,textarea{width:100%;padding:.78rem .9rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink);transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+textarea{min-height:110px;resize:vertical}
+.field{margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+.hint{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{width:auto;margin-top:.3rem}
+.alert{padding:.8rem 1rem;border-radius:12px;font-size:.92rem;margin-bottom:1rem;display:none}
+.alert.show{display:block}
+.alert.err{background:#fde8ec;color:#8f1630;border:1px solid #f6c3cd}
+.alert.ok{background:#e1f6ee;color:#07603f;border:1px solid #b5e8d3}
+.alert.info{background:var(--sky);color:#12338a;border:1px solid #c9dafd}
+
+/* auth */
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px)}
+.auth-side{background:linear-gradient(160deg,#0b1f4b,#1d4ed8);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:3rem;gap:1.5rem}
+.auth-side h2{color:#fff}
+.auth-side p{color:#cfdaff}
+.auth-main{display:grid;place-items:center;padding:2rem}
+.auth-box{width:min(440px,100%)}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth-side{display:none}}
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.1rem}
+.role-pick label{border:1.5px solid var(--line);border-radius:12px;padding:.8rem;cursor:pointer;font-weight:600;text-align:center;margin:0}
+.role-pick input{display:none}
+.role-pick input:checked+span{color:var(--blue)}
+.role-pick label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+
+/* simulation */
+.sim-layout{display:grid;grid-template-columns:420px 1fr;gap:1.6rem;align-items:start}
+@media(max-width:960px){.sim-layout{grid-template-columns:1fr}}
+.result{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.result-top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.amount{font-size:1.5rem;font-weight:800;color:var(--ok)}
+.bar{height:8px;background:var(--sky);border-radius:99px;overflow:hidden;margin:.7rem 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:99px}
+.summary{background:var(--navy);color:#fff;border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem}
+.summary b{color:var(--gold);font-size:2rem;display:block}
+.empty{text-align:center;padding:3rem 1rem}
+.empty img{width:220px;margin:0 auto 1rem}
+.disclaimer{font-size:.8rem;color:var(--muted)}
+
+/* wizard */
+.stepper{display:flex;gap:.5rem;margin-bottom:1.6rem}
+.stepper div{flex:1;text-align:center;font-size:.82rem;font-weight:600;color:var(--muted);padding-bottom:.6rem;border-bottom:4px solid var(--line)}
+.stepper div.done,.stepper div.on{color:var(--blue);border-color:var(--blue)}
+.wiz-step{display:none}
+.wiz-step.on{display:block}
+.wiz-nav{display:flex;justify-content:space-between;margin-top:1.4rem}
+.recap dt{font-weight:600;color:var(--muted);font-size:.85rem;margin-top:.8rem}
+.recap dd{margin:0;font-weight:600}
+
+.view{display:none}.view.on{display:block}
+.g4{grid-template-columns:repeat(4,1fr)}@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header"></header>
+
+<!-- ============ ACCUEIL ============ -->
+<div class="view" id="v-home">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Particuliers · Associations · TPE/PME · Europe</span>
+      <h1>Des subventions non remboursables pour tous vos projets.</h1>
+      <p class="lead">Que vous soyez un particulier, une association, une PME ou une entreprise familiale, le portail identifie les aides auxquelles vous avez droit, estime le montant et vous accompagne jusqu'au dépôt du dossier.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-lg" href="#/simulation">Simuler mon éligibilité</a>
+        <a class="btn btn-ghost btn-lg" href="#/inscription">Créer mon compte</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>27</b><span>pays de l'UE</span></div>
+        <div><b>100&nbsp;%</b><span>non remboursable</span></div>
+        <div><b>2&nbsp;min</b><span>pour une simulation</span></div>
+      </div>
+    </div>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhYmxlYXUgZGUgYm9yZCBkZSBzdWJ2ZW50aW9ucyBldXJvcMOpZW5uZXMiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4ZjBmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjBhNWZhIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQyNGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNWI3MDAiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSIzMzAiIGN5PSIyNjAiIHI9IjIzMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjA3Ii8+CiAgPGNpcmNsZSBjeD0iMzMwIiBjeT0iMjYwIiByPSIxNjUiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4wNyIvPgogIDwhLS0gc3RhcnMgcmluZyAoRVUgbW90aWYpIC0tPgogIDxnIGZpbGw9IiNmNWI3MDAiIG9wYWNpdHk9Ii45Ij4KICAgIDxjaXJjbGUgY3g9IjMzMCIgY3k9IjQwIiByPSI3Ii8+PGNpcmNsZSBjeD0iNDAzIiBjeT0iNjAiIHI9IjciLz48Y2lyY2xlIGN4PSI0NTYiIGN5PSIxMTMiIHI9IjciLz48Y2lyY2xlIGN4PSI0NzYiIGN5PSIxODYiIHI9IjciLz4KICAgIDxjaXJjbGUgY3g9IjQ1NiIgY3k9IjI1OSIgcj0iNyIvPjxjaXJjbGUgY3g9IjQwMyIgY3k9IjMxMiIgcj0iNyIvPjxjaXJjbGUgY3g9IjI1NyIgY3k9IjMxMiIgcj0iNyIvPjxjaXJjbGUgY3g9IjIwNCIgY3k9IjI1OSIgcj0iNyIvPgogICAgPGNpcmNsZSBjeD0iMTg0IiBjeT0iMTg2IiByPSI3Ii8+PGNpcmNsZSBjeD0iMjA0IiBjeT0iMTEzIiByPSI3Ii8+PGNpcmNsZSBjeD0iMjU3IiBjeT0iNjAiIHI9IjciLz4KICA8L2c+CiAgPCEtLSBtYWluIGRhc2hib2FyZCBjYXJkIC0tPgogIDxnPgogICAgPHJlY3QgeD0iOTUiIHk9IjExMCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIzMDAiIHJ4PSIyMiIgZmlsbD0idXJsKCNnMSkiLz4KICAgIDxyZWN0IHg9Ijk1IiB5PSIxMTAiIHdpZHRoPSI0NDAiIGhlaWdodD0iNTIiIHJ4PSIyMiIgZmlsbD0iIzBiMWY0YiIvPgogICAgPHJlY3QgeD0iOTUiIHk9IjE0MCIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzBiMWY0YiIvPgogICAgPGNpcmNsZSBjeD0iMTI0IiBjeT0iMTM2IiByPSI2IiBmaWxsPSIjZjViNzAwIi8+PGNpcmNsZSBjeD0iMTQ0IiBjeT0iMTM2IiByPSI2IiBmaWxsPSIjNjBhNWZhIi8+PGNpcmNsZSBjeD0iMTY0IiBjeT0iMTM2IiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNiIvPgogICAgPHJlY3QgeD0iMzgwIiB5PSIxMjgiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMTUiLz4KICAgIDwhLS0gS1BJIHRpbGVzIC0tPgogICAgPHJlY3QgeD0iMTE4IiB5PSIxODIiIHdpZHRoPSIxMjAiIGhlaWdodD0iNzAiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZGJlNmZmIi8+CiAgICA8dGV4dCB4PSIxMzIiIHk9IjIwNiIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjExIiBmaWxsPSIjNWI2Nzg1Ij5BaWRlcyB0cm91dsOpZXM8L3RleHQ+CiAgICA8dGV4dCB4PSIxMzIiIHk9IjIzNiIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMGIxZjRiIj4xMjg8L3RleHQ+CiAgICA8cmVjdCB4PSIyNTYiIHk9IjE4MiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3MCIgcng9IjE0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNkYmU2ZmYiLz4KICAgIDx0ZXh0IHg9IjI3MCIgeT0iMjA2IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM1YjY3ODUiPk1vbnRhbnQgZXN0aW3DqTwvdGV4dD4KICAgIDx0ZXh0IHg9IjI3MCIgeT0iMjM2IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwZjlkNmEiPuKCrCAyNDAgazwvdGV4dD4KICAgIDxyZWN0IHg9IjM5NCIgeT0iMTgyIiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2RiZTZmZiIvPgogICAgPHRleHQgeD0iNDA4IiB5PSIyMDYiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzViNjc4NSI+w4lsaWdpYmlsaXTDqTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQwOCIgeT0iMjM2IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxZDRlZDgiPjkyJTwvdGV4dD4KICAgIDwhLS0gYmFyIGNoYXJ0IC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4LDI3MikiPgogICAgICA8cmVjdCB4PSIwIiB5PSI0MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjYwIiByeD0iNiIgZmlsbD0iI2M5ZGFmZCIvPgogICAgICA8cmVjdCB4PSI0NCIgeT0iMjIiIHdpZHRoPSIyNiIgaGVpZ2h0PSI3OCIgcng9IjYiIGZpbGw9IiM5YmJjZmIiLz4KICAgICAgPHJlY3QgeD0iODgiIHk9IjM0IiB3aWR0aD0iMjYiIGhlaWdodD0iNjYiIHJ4PSI2IiBmaWxsPSIjYzlkYWZkIi8+CiAgICAgIDxyZWN0IHg9IjEzMiIgeT0iNiIgd2lkdGg9IjI2IiBoZWlnaHQ9Ijk0IiByeD0iNiIgZmlsbD0idXJsKCNnMikiLz4KICAgICAgPHJlY3QgeD0iMTc2IiB5PSIxOCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjgyIiByeD0iNiIgZmlsbD0iIzliYmNmYiIvPgogICAgICA8cmVjdCB4PSIyMjAiIHk9IjAiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMDAiIHJ4PSI2IiBmaWxsPSJ1cmwoI2cyKSIvPgogICAgPC9nPgogICAgPCEtLSBwcm9ncmVzcyByb3dzIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzk4LDI3NikiPgogICAgICA8cmVjdCB3aWR0aD0iMTE0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2U4ZjBmZiIvPjxyZWN0IHdpZHRoPSI5MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9InVybCgjZzIpIi8+CiAgICAgIDxyZWN0IHk9IjI4IiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2U4ZjBmZiIvPjxyZWN0IHk9IjI4IiB3aWR0aD0iNzAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSJ1cmwoI2cyKSIvPgogICAgICA8cmVjdCB5PSI1NiIgd2lkdGg9IjExNCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNlOGYwZmYiLz48cmVjdCB5PSI1NiIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmNWI3MDAiLz4KICAgICAgPHJlY3QgeT0iODQiIHdpZHRoPSIxMTQiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZThmMGZmIi8+PHJlY3QgeT0iODQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9InVybCgjZzIpIi8+CiAgICA8L2c+CiAgPC9nPgogIDwhLS0gZmxvYXRpbmcgY29pbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDAsMzYwKSI+CiAgICA8Y2lyY2xlIHI9IjUyIiBmaWxsPSJ1cmwoI2czKSIvPjxjaXJjbGUgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNyIvPgogICAgPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iMTQiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMGIxZjRiIj7igqw8L3RleHQ+CiAgPC9nPgogIDwhLS0gZmxvYXRpbmcgYXBwcm92ZWQgYmFkZ2UgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAsMzMwKSI+CiAgICA8cmVjdCB3aWR0aD0iMTcwIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmZmYiLz4KICAgIDxjaXJjbGUgY3g9IjM0IiBjeT0iMzIiIHI9IjE4IiBmaWxsPSIjMGY5ZDZhIi8+CiAgICA8cGF0aCBkPSJNMjUgMzJsNyA3IDEzLTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8dGV4dCB4PSI2MiIgeT0iMjgiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBiMWY0YiI+RG9zc2llciB2YWxpZMOpPC90ZXh0PgogICAgPHRleHQgeD0iNjIiIHk9IjQ2IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM1YjY3ODUiPlN1YnZlbnRpb24gYWNjb3Jkw6llPC90ZXh0PgogIDwvZz4KICA8IS0tIGZsb2F0aW5nIGRvY3VtZW50IC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwLDcwKSByb3RhdGUoLTgpIj4KICAgIDxyZWN0IHdpZHRoPSI5MiIgaGVpZ2h0PSIxMTYiIHJ4PSIxMiIgZmlsbD0iI2ZmZiIvPgogICAgPHJlY3QgeD0iMTQiIHk9IjE2IiB3aWR0aD0iNjQiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiMwYjFmNGIiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSIzNCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjYzlkYWZkIi8+CiAgICA8cmVjdCB4PSIxNCIgeT0iNDgiIHdpZHRoPSI1OCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2M5ZGFmZCIvPgogICAgPHJlY3QgeD0iMTQiIHk9IjYyIiB3aWR0aD0iNDAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNjOWRhZmQiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSI4NCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE4IiByeD0iOSIgZmlsbD0iIzFkNGVkOCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Tableau de bord du portail de subventions">
+  </div>
+</section>
+
+<section class="block" style="padding-bottom:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pour qui ?</span>
+      <h2>Un portail ouvert à tous les demandeurs</h2>
+      <p class="muted">Personnes physiques ou personnes morales, chacun trouve les aides adaptées à son profil.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"/><path d="M5 28c0-6 5-10 11-10s11 4 11 10"/></svg></div><h3>Particuliers</h3><p class="muted">Formation, rénovation du logement, création d'activité, mobilité, études.</p><a href="#/simulation"><b>Simuler →</b></a></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V10l10-5v23M14 28V14l14 5v9M4 28h24"/><path d="M8 14h2M8 19h2M8 24h2M19 22h3"/></svg></div><h3>TPE et PME</h3><p class="muted">Numérique, équipements, innovation, export, recrutement.</p><a href="#/simulation"><b>Simuler →</b></a></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V14l12-9 12 9v14z"/><path d="M13 28v-8h6v8"/></svg></div><h3>Entreprises familiales</h3><p class="muted">Transmission, modernisation, croissance durable.</p><a href="#/simulation"><b>Simuler →</b></a></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27S4 20 4 11a6 6 0 0112-2 6 6 0 0112 2c0 9-12 16-12 16z"/></svg></div><h3>Associations et organisations</h3><p class="muted">Projets d'intérêt général, emploi associatif, équipement.</p><a href="#/simulation"><b>Simuler →</b></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>De la simulation à la subvention, en trois étapes</h2>
+      <p class="muted">Un parcours simple, pensé pour tous ceux qui n'ont pas le temps de lire des centaines d'appels à projets.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l7 7"/><path d="M10 14h8M14 10v8"/></svg></div><h3>1. Simulez</h3><p class="muted">Renseignez votre pays, votre taille et votre projet. Le portail calcule les aides compatibles et le montant estimé.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7M12 17h10M12 22h10"/></svg></div><h3>2. Déposez votre demande</h3><p class="muted">Un formulaire guidé en 4 étapes, pré-rempli avec votre simulation. Suivi du statut de vos dossiers.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M10 16.5l4 4 8-9"/></svg></div><h3>3. Recevez votre aide</h3><p class="muted">Calendrier de versement, justificatifs et rapports : tout est centralisé dans votre espace.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="background:#fff">
+  <div class="container split">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgNDQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkVudHJlcHJpc2UgZmFtaWxpYWxlIGV0IGNyb2lzc2FuY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlOGYwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyb29mIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGIxZjRiIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSI0NDAiIHJ4PSIyOCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iNDUwIiBjeT0iOTAiIHI9IjQyIiBmaWxsPSIjZjViNzAwIiBvcGFjaXR5PSIuOSIvPgogIDxlbGxpcHNlIGN4PSIxMjAiIGN5PSI4MCIgcng9IjYwIiByeT0iMTYiIGZpbGw9IiNmZmYiLz48ZWxsaXBzZSBjeD0iMTYwIiBjeT0iNjgiIHJ4PSI0MCIgcnk9IjE0IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBncm91bmQgLS0+CiAgPHBhdGggZD0iTTAgMzYwIFExNDAgMzMwIDI4MCAzNTAgVDU2MCAzNDAgVjQ0MCBIMFoiIGZpbGw9IiNjZmUwZmYiLz4KICA8IS0tIGZhY3RvcnkgLyB3b3Jrc2hvcCAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCwxNzApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjQwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZGFmZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cGF0aCBkPSJNLTEwIDQwIEwxMDAgLTEwIEwyMTAgNDBaIiBmaWxsPSJ1cmwoI3Jvb2YpIi8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMTEwIiB3aWR0aD0iNDAiIGhlaWdodD0iODAiIHJ4PSI2IiBmaWxsPSIjMGIxZjRiIi8+CiAgICA8cmVjdCB4PSIyMCIgeT0iNzAiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzNiIgcng9IjUiIGZpbGw9IiM5YmJjZmIiLz4KICAgIDxyZWN0IHg9IjE0MCIgeT0iNzAiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzNiIgcng9IjUiIGZpbGw9IiM5YmJjZmIiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIxMjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzNiIgcng9IjUiIGZpbGw9IiM5YmJjZmIiLz4KICAgIDxyZWN0IHg9IjE0MCIgeT0iMTI0IiB3aWR0aD0iNDAiIGhlaWdodD0iMzYiIHJ4PSI1IiBmaWxsPSIjOWJiY2ZiIi8+CiAgICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIzMCIgcj0iMTAiIGZpbGw9IiNmNWI3MDAiLz4KICA8L2c+CiAgPCEtLSBzZWNvbmQgYnVpbGRpbmcgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwLDIzMCkiPgogICAgPHJlY3Qgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMzAiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjOWRhZmQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHJlY3QgeD0iMTQiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjOWJiY2ZiIi8+PHJlY3QgeD0iNDgiIHk9IjE4IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjOWJiY2ZiIi8+PHJlY3QgeD0iODIiIHk9IjE4IiB3aWR0aD0iMTYiIGhlaWdodD0iMjQiIHJ4PSI0IiBmaWxsPSIjOWJiY2ZiIi8+CiAgICA8cmVjdCB4PSIxNCIgeT0iNTYiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjQiIGZpbGw9IiM5YmJjZmIiLz48cmVjdCB4PSI0OCIgeT0iNTYiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjQiIGZpbGw9IiNmNWI3MDAiLz48cmVjdCB4PSI4MiIgeT0iNTYiIHdpZHRoPSIxNiIgaGVpZ2h0PSIyNCIgcng9IjQiIGZpbGw9IiM5YmJjZmIiLz4KICAgIDxyZWN0IHg9IjQwIiB5PSI5NCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM2IiByeD0iNCIgZmlsbD0iIzBiMWY0YiIvPgogIDwvZz4KICA8IS0tIGZhbWlseSBmaWd1cmVzIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxMCwyNjgpIj4KICAgIDwhLS0gYWR1bHQgMSAtLT4KICAgIDxjaXJjbGUgY3g9IjIwIiBjeT0iMTgiIHI9IjE0IiBmaWxsPSIjZmJkNWI1Ii8+PHBhdGggZD0iTTQgOTAgUTQgNDAgMjAgNDAgUTM2IDQwIDM2IDkwWiIgZmlsbD0iIzFkNGVkOCIvPgogICAgPHJlY3QgeD0iOCIgeT0iODgiIHdpZHRoPSI5IiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzBiMWY0YiIvPjxyZWN0IHg9IjIzIiB5PSI4OCIgd2lkdGg9IjkiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMGIxZjRiIi8+CiAgICA8IS0tIGFkdWx0IDIgLS0+CiAgICA8Y2lyY2xlIGN4PSI2MiIgY3k9IjIyIiByPSIxMyIgZmlsbD0iI2YyYzI5YiIvPjxwYXRoIGQ9Ik02MiA5IHEtMTQgMCAtMTQgMTQgcTEwIC02IDI4IDAgcTAgLTE0IC0xNCAtMTR6IiBmaWxsPSIjNWIzYTFlIi8+CiAgICA8cGF0aCBkPSJNNDYgOTIgUTQ2IDQ0IDYyIDQ0IFE3OCA0NCA3OCA5MloiIGZpbGw9IiNmNWI3MDAiLz4KICAgIDxyZWN0IHg9IjUwIiB5PSI5MCIgd2lkdGg9IjkiIGhlaWdodD0iNDIiIHJ4PSI0IiBmaWxsPSIjMGIxZjRiIi8+PHJlY3QgeD0iNjUiIHk9IjkwIiB3aWR0aD0iOSIgaGVpZ2h0PSI0MiIgcng9IjQiIGZpbGw9IiMwYjFmNGIiLz4KICAgIDwhLS0gY2hpbGQgLS0+CiAgICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSI1NiIgcj0iMTEiIGZpbGw9IiNmYmQ1YjUiLz48cGF0aCBkPSJNOTAgMTEyIFE5MCA3MCAxMDIgNzAgUTExNCA3MCAxMTQgMTEyWiIgZmlsbD0iIzBmOWQ2YSIvPgogICAgPHJlY3QgeD0iOTQiIHk9IjExMCIgd2lkdGg9IjciIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSIjMGIxZjRiIi8+PHJlY3QgeD0iMTA1IiB5PSIxMTAiIHdpZHRoPSI3IiBoZWlnaHQ9IjIyIiByeD0iMyIgZmlsbD0iIzBiMWY0YiIvPgogIDwvZz4KICA8IS0tIGdyb3d0aCBhcnJvdyAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAsNjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjgwIiB3aWR0aD0iMTgiIGhlaWdodD0iNDAiIHJ4PSI0IiBmaWxsPSIjOWJiY2ZiIi8+CiAgICA8cmVjdCB4PSIzMCIgeT0iNjAiIHdpZHRoPSIxOCIgaGVpZ2h0PSI2MCIgcng9IjQiIGZpbGw9IiM2MGE1ZmEiLz4KICAgIDxyZWN0IHg9IjYwIiB5PSIzNiIgd2lkdGg9IjE4IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iIzFkNGVkOCIvPgogICAgPHBhdGggZD0iTS02IDY2IEwzNCA0MCBMNTYgNTAgTDk2IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmOWQ2YSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik04MCA2IEw5OCA2IEw5OCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGY5ZDZhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KICA8IS0tIHRyZWUgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAsMjkwKSI+PHJlY3QgeD0iMTgiIHk9IjQwIiB3aWR0aD0iMTAiIGhlaWdodD0iNTAiIHJ4PSI0IiBmaWxsPSIjN2E0YTIzIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIzMCIgcj0iMzAiIGZpbGw9IiMzNGMzOGYiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjQ4IiByPSIyMCIgZmlsbD0iIzBmOWQ2YSIvPjwvZz4KPC9zdmc+Cg==" alt="Entreprise familiale en croissance">
+    <div>
+      <span class="eyebrow">Entreprises familiales</span>
+      <h2>Un accompagnement pensé pour la transmission et la croissance</h2>
+      <p class="muted">Reprise par la nouvelle génération, modernisation de l'outil de production, transition écologique : le portail repère les aides qui comptent pour les structures familiales.</p>
+      <div class="steps">
+        <div class="step"><div><b>Éligibilité PME vérifiée</b><br><span class="muted">Effectif et chiffre d'affaires selon les seuils européens.</span></div></div>
+        <div class="step"><div><b>Plafond « de minimis » suivi</b><br><span class="muted">Le cumul d'aides reçues est contrôlé pour éviter les dépassements.</span></div></div>
+        <div class="step"><div><b>Dossier réutilisable</b><br><span class="muted">Vos informations sont conservées pour les prochaines demandes.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="programmes">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Programmes couverts</span><h2>Des aides pour chaque type de projet</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="16" rx="3"/><path d="M12 28h8M16 22v6"/></svg></div><h3>Transformation numérique</h3><p class="muted">Logiciels, e-commerce, cybersécurité, automatisation.</p><span class="tag">jusqu'à 40 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c7 5 10 11 6 18-2 3-5 5-6 8-1-3-4-5-6-8-4-7-1-13 6-18z"/></svg></div><h3>Transition écologique</h3><p class="muted">Efficacité énergétique, énergies renouvelables, économie circulaire.</p><span class="tag">jusqu'à 50 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h8M14 3v9L6 26a2 2 0 002 3h16a2 2 0 002-3l-8-14V3"/></svg></div><h3>Recherche et innovation</h3><p class="muted">Prototypes, brevets, partenariats avec des laboratoires.</p><span class="tag">jusqu'à 70 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg></div><h3>Export et internationalisation</h3><p class="muted">Salons, prospection, certification, nouveaux marchés.</p><span class="tag">jusqu'à 50 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="5"/><circle cx="23" cy="13" r="4"/><path d="M3 27c0-5 4-8 8-8s8 3 8 8M20 20c4 0 9 2 9 7"/></svg></div><h3>Formation et emploi</h3><p class="muted">Montée en compétences, recrutement de jeunes et apprentis.</p><span class="tag">jusqu'à 60 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V14l12-9 12 9v14z"/><path d="M13 28v-8h6v8"/></svg></div><h3>Transmission familiale</h3><p class="muted">Reprise, gouvernance, accompagnement des successions.</p><span class="tag">jusqu'à 30 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 5l12 11"/><path d="M7 14v14h18V14"/><path d="M13 28v-7h6v7"/></svg></div><h3>Logement et rénovation</h3><p class="muted">Isolation, chauffage, énergies renouvelables pour les particuliers.</p><span class="tag">jusqu'à 40 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v6M16 23v6M3 16h6M23 16h6"/><circle cx="16" cy="16" r="5"/></svg></div><h3>Création d'activité</h3><p class="muted">Lancement d'une activité indépendante ou d'une entreprise.</p><span class="tag">jusqu'à 50 %</span></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27S4 20 4 11a6 6 0 0112-2 6 6 0 0112 2c0 9-12 16-12 16z"/></svg></div><h3>Associations</h3><p class="muted">Intérêt général, équipement, emploi associatif, formation des bénévoles.</p><span class="tag">jusqu'à 60 %</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="container"><div class="cta-band">
+    <div><h2>Découvrez vos aides en deux minutes.</h2><p style="color:#cfdaff;margin:.4rem 0 0">Gratuit, sans engagement.</p></div>
+    <a class="btn btn-gold btn-lg" href="#/simulation">Lancer la simulation</a>
+  </div></div>
+</section>
+</div>
+
+<!-- ============ SIMULATION ============ -->
+<div class="view" id="v-simulation">
+<section style="background:linear-gradient(135deg,#0b1f4b,#1d4ed8);color:#fff;padding:2.6rem 0">
+  <div class="container">
+    <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff">Simulation gratuite</span>
+    <h1 style="color:#fff;font-size:clamp(1.7rem,3.4vw,2.5rem)">Quelles subventions pour votre entreprise ?</h1>
+    <p style="color:#cfdaff;max-width:640px;margin:0">Répondez à quelques questions : le portail estime les aides compatibles et les montants possibles.</p>
+  </div>
+</section>
+<main class="container" style="padding:2rem 0">
+  <div class="sim-layout">
+    <form id="sim" class="form-card" novalidate>
+      <h3>Qui êtes-vous ?</h3>
+      <div class="field"><label for="qui">Vous êtes</label>
+        <select id="qui"><option value="particulier">Un particulier (personne physique)</option><option value="pme" selected>Une entreprise TPE / PME</option><option value="familiale">Une entreprise familiale</option><option value="association">Une association / organisation (personne morale)</option></select></div>
+      <div class="row">
+        <div class="field"><label for="pays">Pays</label><select id="pays"></select></div>
+        <div class="field" data-kinds="entreprise,association"><label for="secteur">Secteur d'activité</label><select id="secteur"><option>Industrie / fabrication</option><option>Commerce</option><option>Services</option><option>Agriculture / agroalimentaire</option><option>Bâtiment</option><option>Tourisme / restauration</option><option>Numérique / technologie</option><option>Social / culture / sport</option><option>Autre</option></select></div>
+        <div class="field" data-kinds="particulier"><label for="situation">Situation</label><select id="situation"><option>Salarié(e)</option><option>Demandeur d'emploi</option><option>Indépendant(e)</option><option>Étudiant(e)</option><option>Retraité(e)</option></select></div>
+      </div>
+      <div class="row" data-kinds="entreprise,association">
+        <div class="field"><label for="effectif">Effectif (salariés)</label><input id="effectif" type="number" min="0" value="12"></div>
+        <div class="field"><label for="ca">Chiffre d'affaires / budget annuel (€)</label><input id="ca" type="number" min="0" step="1000" value="1500000"></div>
+      </div>
+      <div class="row" data-kinds="particulier">
+        <div class="field"><label for="revenu">Revenu annuel du foyer (€)</label><input id="revenu" type="number" min="0" step="500" value="28000"></div>
+        <div class="field"><label for="foyer">Personnes dans le foyer</label><input id="foyer" type="number" min="1" value="2"></div>
+      </div>
+      <h3 style="margin-top:1.4rem">Votre projet</h3>
+      <div class="field"><label for="projet">Type de projet</label><select id="projet"></select></div>
+      <div class="row">
+        <div class="field"><label for="budget">Budget du projet (€)</label><input id="budget" type="number" min="1000" step="1000" value="150000"></div>
+        <div class="field" data-kinds="entreprise,association"><label for="minimis">Aides « de minimis » reçues (3 ans, €)</label><input id="minimis" type="number" min="0" step="1000" value="0"><div class="hint">Plafond : 300 000 € sur 3 exercices.</div></div>
+      </div>
+      <button class="btn btn-primary btn-lg" style="width:100%">Calculer mes aides</button>
+    </form>
+    <div id="out" aria-live="polite">
+      <div class="empty form-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkF1Y3VuIHLDqXN1bHRhdCBwb3VyIGxlIG1vbWVudCI+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxMjAiIGZpbGw9IiNlOGYwZmYiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsNzApIj4KICAgIDxyZWN0IHdpZHRoPSIxNDAiIGhlaWdodD0iMTUwIiByeD0iMTYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZGFmZCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIyMiIgeT0iMjYiIHdpZHRoPSI5NiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMwYjFmNGIiLz4KICAgIDxyZWN0IHg9IjIyIiB5PSI1MiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjYzlkYWZkIi8+CiAgICA8cmVjdCB4PSIyMiIgeT0iNzIiIHdpZHRoPSI4NCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2M5ZGFmZCIvPgogICAgPHJlY3QgeD0iMjIiIHk9IjkyIiB3aWR0aD0iNTIiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNjOWRhZmQiLz4KICAgIDxjaXJjbGUgY3g9IjEwNiIgY3k9IjExOCIgcj0iMjYiIGZpbGw9IiNmNWI3MDAiLz4KICAgIDx0ZXh0IHg9IjEwNiIgeT0iMTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBiMWY0YiI+4oKsPC90ZXh0PgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTAsMTgwKSIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjMwIi8+PHBhdGggZD0iTTIyIDIyIEw1MCA1MCIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""><h3>Vos résultats apparaîtront ici</h3><p class="muted">Complétez le formulaire puis lancez le calcul.</p></div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- ============ DEMANDE ============ -->
+<div class="view" id="v-demande">
+<section style="background:linear-gradient(135deg,#0b1f4b,#1d4ed8);color:#fff;padding:2.6rem 0">
+  <div class="container">
+    <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff">Demande de subvention</span>
+    <h1 style="color:#fff;font-size:clamp(1.7rem,3.4vw,2.5rem)">Déposez votre dossier en 4 étapes</h1>
+    <p style="color:#cfdaff;margin:0">Vos réponses sont enregistrées automatiquement sur cet appareil jusqu'à l'envoi.</p>
+  </div>
+</section>
+<main class="container" style="padding:2rem 0">
+  <div class="sim-layout" style="grid-template-columns:1fr 360px">
+    <div>
+      <div id="msg-req" class="alert" role="alert"></div>
+      <form id="w" class="form-card" novalidate>
+        <div class="stepper" id="stepper"><div>1. Entreprise</div><div>2. Projet</div><div>3. Financement</div><div>4. Envoi</div></div>
+        <div class="wiz-step" data-s="0">
+          <div class="field"><label for="f_type">Vous êtes</label>
+            <select id="f_type"><option value="particulier">Un particulier</option><option value="pme">Une entreprise TPE / PME</option><option value="familiale">Une entreprise familiale</option><option value="association">Une association / organisation</option></select></div>
+          <div class="field"><label for="f_nom" id="lbl-nom">Raison sociale</label><input id="f_nom"></div>
+          <div class="row">
+            <div class="field only-org"><label for="f_siret">N° d'immatriculation (SIREN, TVA…)</label><input id="f_siret"></div>
+            <div class="field"><label for="f_pays">Pays</label><select id="f_pays"></select></div>
+          </div>
+          <div class="row only-org">
+            <div class="field"><label for="f_effectif">Effectif</label><input id="f_effectif" type="number" min="0"></div>
+            <div class="field"><label for="f_ca">Chiffre d'affaires (€)</label><input id="f_ca" type="number" min="0"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="f_contact">Personne à contacter</label><input id="f_contact"></div>
+            <div class="field"><label for="f_tel">Téléphone</label><input id="f_tel" type="tel"></div>
+          </div>
+        </div>
+        <div class="wiz-step" data-s="1">
+          <div class="field"><label for="f_titre">Titre du projet</label><input id="f_titre"></div>
+          <div class="field"><label for="f_desc">Description et objectifs</label><textarea id="f_desc" placeholder="Que souhaitez-vous réaliser ? Quels résultats attendez-vous ?"></textarea></div>
+          <div class="row">
+            <div class="field"><label for="f_debut">Date de début</label><input id="f_debut" type="date"></div>
+            <div class="field"><label for="f_duree">Durée (mois)</label><input id="f_duree" type="number" min="1" max="60" value="12"></div>
+          </div>
+          <div class="field"><label for="f_emplois">Emplois créés ou maintenus</label><input id="f_emplois" type="number" min="0" value="0"></div>
+        </div>
+        <div class="wiz-step" data-s="2">
+          <div class="field"><label for="f_prog">Programme visé</label><input id="f_prog" placeholder="Ex. Chèque numérique PME"></div>
+          <div class="row">
+            <div class="field"><label for="f_budget">Budget total du projet (€)</label><input id="f_budget" type="number" min="0" step="1000"></div>
+            <div class="field"><label for="f_montant">Subvention demandée (€)</label><input id="f_montant" type="number" min="0" step="1000"></div>
+          </div>
+          <div class="field"><label for="f_autres">Autres aides publiques reçues ou demandées (3 ans, €)</label><input id="f_autres" type="number" min="0" step="1000" value="0"></div>
+          <label>Pièces disponibles</label>
+          <div class="field">
+            <label class="check"><input type="checkbox" class="piece" value="Extrait d'immatriculation"><span>Extrait d'immatriculation de moins de 3 mois</span></label>
+            <label class="check"><input type="checkbox" class="piece" value="Bilans 2 ans"><span>Bilans et comptes de résultat des 2 derniers exercices</span></label>
+            <label class="check"><input type="checkbox" class="piece" value="Devis"><span>Devis des fournisseurs</span></label>
+            <label class="check"><input type="checkbox" class="piece" value="RIB"><span>Relevé d'identité bancaire</span></label>
+          </div>
+          <div class="hint">Le téléversement sécurisé des fichiers sera ajouté dans une prochaine version.</div>
+        </div>
+        <div class="wiz-step" data-s="3">
+          <h3>Récapitulatif</h3>
+          <dl class="recap" id="recap"></dl>
+          <div class="field" style="margin-top:1.2rem"><label class="check"><input type="checkbox" id="f_ok"><span>Je certifie l'exactitude des informations fournies et j'autorise leur traitement pour l'instruction de ma demande.</span></label></div>
+        </div>
+        <div class="wiz-nav">
+          <button type="button" class="btn btn-ghost" id="prev">← Précédent</button>
+          <button type="button" class="btn btn-primary" id="next">Suivant →</button>
+        </div>
+      </form>
+    </div>
+    <aside>
+      <div class="card" style="margin-bottom:1rem">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkF1Y3VuIHLDqXN1bHRhdCBwb3VyIGxlIG1vbWVudCI+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxMjAiIGZpbGw9IiNlOGYwZmYiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsNzApIj4KICAgIDxyZWN0IHdpZHRoPSIxNDAiIGhlaWdodD0iMTUwIiByeD0iMTYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZGFmZCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIyMiIgeT0iMjYiIHdpZHRoPSI5NiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMwYjFmNGIiLz4KICAgIDxyZWN0IHg9IjIyIiB5PSI1MiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjYzlkYWZkIi8+CiAgICA8cmVjdCB4PSIyMiIgeT0iNzIiIHdpZHRoPSI4NCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2M5ZGFmZCIvPgogICAgPHJlY3QgeD0iMjIiIHk9IjkyIiB3aWR0aD0iNTIiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNjOWRhZmQiLz4KICAgIDxjaXJjbGUgY3g9IjEwNiIgY3k9IjExOCIgcj0iMjYiIGZpbGw9IiNmNWI3MDAiLz4KICAgIDx0ZXh0IHg9IjEwNiIgeT0iMTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBiMWY0YiI+4oKsPC90ZXh0PgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTAsMTgwKSIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjMwIi8+PHBhdGggZD0iTTIyIDIyIEw1MCA1MCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="" style="width:150px;margin:0 auto .6rem">
+        <h3>Besoin d'une estimation ?</h3>
+        <p class="muted">Lancez d'abord la simulation : elle pré-remplira ce formulaire.</p>
+        <a class="btn btn-ghost" href="#/simulation">Faire la simulation</a>
+      </div>
+      <div class="card"><h3>Mes demandes</h3><div id="mine" class="muted">Chargement…</div></div>
+    </aside>
+  </div>
+</main>
+</div>
+
+<!-- ============ CONNEXION ============ -->
+<div class="view" id="v-connexion">
+<main class="auth">
+  <aside class="auth-side">
+    <svg viewBox="0 0 240 200" width="240" role="img" aria-label="Espace sécurisé" style="max-width:100%">
+      <circle cx="120" cy="100" r="86" fill="#fff" opacity=".1"/>
+      <path d="M120 24l62 22v46c0 40-26 68-62 84-36-16-62-44-62-84V46z" fill="#fff"/>
+      <path d="M120 24l62 22v46c0 40-26 68-62 84z" fill="#e8f0ff"/>
+      <rect x="92" y="84" width="56" height="44" rx="8" fill="#0b1f4b"/>
+      <path d="M102 84V72a18 18 0 0136 0v12" fill="none" stroke="#0b1f4b" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="120" cy="104" r="6" fill="#f5b700"/><rect x="117" y="106" width="6" height="12" rx="3" fill="#f5b700"/>
+    </svg>
+    <h2>Bon retour sur votre espace.</h2>
+    <p>Retrouvez vos simulations, vos demandes de subvention et le suivi de vos dossiers.</p>
+  </aside>
+  <section class="auth-main"><div class="auth-box">
+    <h1 style="font-size:1.9rem">Connexion</h1>
+    <p class="muted">Pas encore de compte ? <a href="#/inscription"><b>Inscrivez-vous</b></a></p>
+    <div id="msg-login" class="alert" role="alert"></div>
+    <form id="f-login" class="form-card" novalidate>
+      <div class="field"><label for="l_email">Adresse e-mail</label><input id="l_email" type="email" autocomplete="email" placeholder="vous@entreprise.eu"></div>
+      <div class="field"><label for="l_pwd">Mot de passe</label><input id="l_pwd" type="password" autocomplete="current-password"></div>
+      <div class="field" style="text-align:right"><a href="#" id="forgot" style="font-size:.88rem">Mot de passe oublié ?</a></div>
+      <button class="btn btn-primary btn-lg" style="width:100%" id="l_btn">Se connecter</button>
+    </form>
+  </div></section>
+</main>
+</div>
+
+<!-- ============ INSCRIPTION ============ -->
+<div class="view" id="v-inscription">
+<main class="auth">
+  <aside class="auth-side">
+    <svg viewBox="0 0 260 200" width="260" role="img" aria-label="Création de compte" style="max-width:100%">
+      <circle cx="130" cy="100" r="88" fill="#fff" opacity=".1"/>
+      <rect x="50" y="40" width="160" height="120" rx="16" fill="#fff"/>
+      <circle cx="96" cy="86" r="18" fill="#1d4ed8"/><path d="M66 134q0-26 30-26t30 26z" fill="#1d4ed8"/>
+      <rect x="138" y="72" width="54" height="8" rx="4" fill="#0b1f4b"/><rect x="138" y="90" width="42" height="7" rx="3.5" fill="#c9dafd"/><rect x="138" y="106" width="50" height="7" rx="3.5" fill="#c9dafd"/>
+      <circle cx="198" cy="48" r="24" fill="#f5b700"/><path d="M188 48l7 7 12-14" fill="none" stroke="#0b1f4b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Créez votre espace entreprise.</h2>
+    <p>Un compte gratuit pour sauvegarder vos simulations, déposer vos demandes et suivre vos dossiers.</p>
+  </aside>
+  <section class="auth-main"><div class="auth-box">
+    <h1 style="font-size:1.9rem">Inscription</h1>
+    <p class="muted">Déjà inscrit ? <a href="#/connexion"><b>Connectez-vous</b></a></p>
+    <div id="msg-signup" class="alert" role="alert"></div>
+    <form id="f-signup" class="form-card" novalidate>
+      <label>Vous êtes</label>
+      <div class="role-pick">
+        <label><input type="radio" name="type" value="particulier"><span>Particulier</span></label>
+        <label><input type="radio" name="type" value="pme" checked><span>Entreprise TPE / PME</span></label>
+        <label><input type="radio" name="type" value="familiale"><span>Entreprise familiale</span></label>
+        <label><input type="radio" name="type" value="association"><span>Association / organisation</span></label>
+      </div>
+      <div class="field" id="fld-company"><label for="s_company" id="lbl-company">Nom de l'entreprise</label><input id="s_company" autocomplete="organization"></div>
+      <div class="row">
+        <div class="field"><label for="s_fullname" id="lbl-full">Nom du dirigeant</label><input id="s_fullname" autocomplete="name"></div>
+        <div class="field"><label for="s_country">Pays</label><select id="s_country"></select></div>
+      </div>
+      <div class="field"><label for="s_email">Adresse e-mail</label><input id="s_email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="s_pwd">Mot de passe</label><input id="s_pwd" type="password" autocomplete="new-password"><div class="hint">8 caractères minimum.</div></div>
+      <div class="field"><label class="check"><input type="checkbox" id="s_rgpd"><span>J'accepte la politique de confidentialité et le traitement de mes données (RGPD).</span></label></div>
+      <button class="btn btn-primary btn-lg" style="width:100%" id="s_btn">Créer mon compte</button>
+    </form>
+  </div></section>
+</main>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =========================================================
+   CONFIGURATION — la clé "anon" est publique par conception ;
+   la sécurité repose sur les politiques RLS (schema.sql).
+   NE JAMAIS mettre la clé "service_role" ici.
+   ========================================================= */
+const CFG = {
+  SUPABASE_URL: "https://poxrvtiklrgpymgllfmf.supabase.co", // déduit du "ref" de la clé : à vérifier (Settings > API)
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBveHJ2dGlrbHJncHltZ2xsZm1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjA2MjEsImV4cCI6MjExMjEzNjYyMX0.ZEI8RUXkZnWnAVgJR9-Qg4P0eDV5cEphITFIKSvU53s",
+  PORTAL_ID: "subventions",
+  DB_SCHEMA: "subventions"
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eur = n => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+const show = (el, type, msg) => { el.className = "alert show " + type; el.textContent = msg; };
+const hide = el => { el.className = "alert"; };
+const PAYS = ["Allemagne","Autriche","Belgique","Bulgarie","Chypre","Croatie","Danemark","Espagne","Estonie","Finlande","France","Grèce","Hongrie","Irlande","Italie","Lettonie","Lituanie","Luxembourg","Malte","Pays-Bas","Pologne","Portugal","Roumanie","Slovaquie","Slovénie","Suède","Tchéquie"];
+
+let sb = null;
+try {
+  sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "sb-" + CFG.PORTAL_ID + "-auth" } });
+} catch (e) { console.warn("Supabase non initialisé", e); }
+
+let CU = null; // utilisateur courant du portail
+async function getUser() {
+  if (!sb) return null;
+  const { data } = await sb.auth.getUser();
+  const u = data && data.user;
+  // Un compte de l'autre projet n'est pas un membre de ce portail.
+  return u && u.user_metadata && u.user_metadata.portal === CFG.PORTAL_ID ? u : null;
+}
+
+/* ---------- En-tête / pied de page ---------- */
+const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1f4b"/><g fill="#f5b700"><circle cx="20" cy="8" r="1.8"/><circle cx="26" cy="9.6" r="1.8"/><circle cx="30.4" cy="14" r="1.8"/><circle cx="32" cy="20" r="1.8"/><circle cx="30.4" cy="26" r="1.8"/><circle cx="14" cy="9.6" r="1.8"/><circle cx="9.6" cy="14" r="1.8"/><circle cx="8" cy="20" r="1.8"/><circle cx="9.6" cy="26" r="1.8"/></g><text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#fff">€</text></svg>`;
+let currentRoute = "home";
+function renderChrome() {
+  const a = k => currentRoute === k ? "active" : "";
+  const actions = CU
+    ? `<span class="muted" style="font-size:.85rem">${esc(CU.email)}</span><a class="btn btn-ghost" href="#/demande">Mes demandes</a><button class="btn btn-primary" id="logout">Déconnexion</button>`
+    : `<a class="btn btn-ghost" href="#/connexion">Connexion</a><a class="btn btn-primary" href="#/inscription">Inscription</a>`;
+  $("site-header").innerHTML = `<div class="container nav">
+    <a class="brand" href="#/">${LOGO}<span>Portail Subventions</span></a>
+    <nav class="nav-links" id="navlinks">
+      <a class="${a("home")}" href="#/">Accueil</a><a class="${a("simulation")}" href="#/simulation">Simulation</a>
+      <a class="${a("demande")}" href="#/demande">Faire une demande</a><a href="#/programmes">Programmes</a>
+    </nav>
+    <div class="nav-actions">${actions}</div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button></div>`;
+  $("burger").onclick = () => $("navlinks").classList.toggle("open");
+  $("navlinks").onclick = () => $("navlinks").classList.remove("open");
+  const lo = $("logout"); if (lo) lo.onclick = async () => { if (sb) await sb.auth.signOut(); CU = null; location.hash = "#/"; renderChrome(); };
+}
+$("site-footer").innerHTML = `<div class="container"><div class="footer-grid">
+  <div><div class="brand" style="color:#fff">${LOGO}<span>Portail Subventions</span></div><p style="margin-top:.8rem">Plateforme d'accès aux subventions non remboursables pour les entreprises familiales et les PME européennes.</p></div>
+  <div><h4>Portail</h4><a href="#/simulation">Simulation d'éligibilité</a><a href="#/demande">Déposer une demande</a><a href="#/connexion">Espace entreprise</a></div>
+  <div><h4>Informations</h4><a href="#/">Mentions légales</a><a href="#/">Confidentialité (RGPD)</a><a href="#/">Accessibilité</a></div>
+  </div><small>© ${new Date().getFullYear()} Portail Subventions. Les montants affichés sont indicatifs et ne constituent pas une promesse d'aide.</small></div>`;
+
+/* ---------- Routeur ---------- */
+const ROUTES = ["home", "simulation", "demande", "connexion", "inscription"];
+async function route() {
+  let r = location.hash.replace(/^#\/?/, "") || "home", anchor = null;
+  if (r === "programmes") { r = "home"; anchor = "programmes"; }
+  if (!ROUTES.includes(r)) r = "home";
+  if (r === "demande") {
+    CU = await getUser();
+    if (!CU) { sessionStorage.setItem("after_login", "demande"); location.hash = "#/connexion"; return; }
+    await initDemande();
+  }
+  if ((r === "connexion" || r === "inscription") && CU) { location.hash = "#/demande"; return; }
+  currentRoute = r;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + r));
+  renderChrome();
+  if (anchor) $(anchor).scrollIntoView({ behavior: "smooth" }); else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- Simulation ---------- */
+$("pays").innerHTML = PAYS.map(p => `<option ${p === "France" ? "selected" : ""}>${p}</option>`).join("");
+const PROJETS = {
+  entreprise: [["numerique","Transformation numérique"],["ecologie","Transition écologique et énergie"],["innovation","Recherche et innovation"],["equipement","Modernisation / équipements"],["export","Export et internationalisation"],["formation","Formation des salariés"],["recrutement","Recrutement"],["transmission","Transmission / reprise familiale"]],
+  association: [["interet","Projet d'intérêt général"],["numerique","Équipement et numérique"],["emploi","Emploi associatif"],["formation","Formation des bénévoles"],["ecologie","Transition écologique"]],
+  particulier: [["formation","Formation / reconversion"],["logement","Rénovation énergétique du logement"],["creation","Création d'activité"],["mobilite","Mobilité propre"],["etudes","Études et mobilité internationale"]]
+};
+// Catalogue de démonstration : taux et plafonds INDICATIFS, à remplacer par la table subventions.aides.
+const PROGRAMMES = [
+  { id:"fedr-num", cible:"entreprise", projet:"numerique", nom:"Chèque numérique PME", financeur:"Fonds régional (FEDER)", taux:.40, plafond:200000, minimis:true },
+  { id:"fedr-eq", cible:"entreprise", projet:"equipement", nom:"Modernisation de l'outil de production", financeur:"Fonds régional (FEDER)", taux:.30, plafond:250000, minimis:true },
+  { id:"eco-nrj", cible:"entreprise", projet:"ecologie", nom:"Efficacité énergétique et énergies renouvelables", financeur:"Programme national de transition", taux:.50, plafond:300000, minimis:true },
+  { id:"eic-inn", cible:"entreprise", projet:"innovation", nom:"Innovation PME (type EIC / Horizon Europe)", financeur:"Union européenne", taux:.70, plafond:2500000, minimis:false },
+  { id:"exp-int", cible:"entreprise", projet:"export", nom:"Prospection et salons internationaux", financeur:"Agence nationale d'export", taux:.50, plafond:100000, minimis:true },
+  { id:"fse-form", cible:"entreprise", projet:"formation", nom:"Plan de compétences FSE+", financeur:"FSE+ / région", taux:.60, plafond:80000, minimis:false },
+  { id:"emp-rec", cible:"entreprise", projet:"recrutement", nom:"Aide au recrutement de jeunes et d'apprentis", financeur:"Service public de l'emploi", taux:.35, plafond:100000, minimis:true },
+  { id:"fam-trans", cible:"entreprise", projet:"transmission", nom:"Accompagnement à la transmission d'entreprise familiale", financeur:"Région / fondations", taux:.30, plafond:150000, minimis:true, familleSeulement:true },
+  { id:"asso-int", cible:"association", projet:"interet", nom:"Appel à projets d'intérêt général", financeur:"Collectivités / fondations", taux:.60, plafond:100000 },
+  { id:"asso-num", cible:"association", projet:"numerique", nom:"Équipement et numérique associatif", financeur:"Fonds régional / État", taux:.50, plafond:30000 },
+  { id:"asso-emp", cible:"association", projet:"emploi", nom:"Aide à l'emploi associatif", financeur:"Service public de l'emploi", taux:.50, plafond:50000 },
+  { id:"asso-form", cible:"association", projet:"formation", nom:"Formation des bénévoles et dirigeants", financeur:"FSE+ / région", taux:.70, plafond:15000 },
+  { id:"asso-eco", cible:"association", projet:"ecologie", nom:"Transition écologique des associations", financeur:"Programme national de transition", taux:.50, plafond:60000 },
+  { id:"par-form", cible:"particulier", projet:"formation", nom:"Aide à la formation et à la reconversion", financeur:"Région / service public de l'emploi", taux:.70, plafond:5000, modulable:true },
+  { id:"par-log", cible:"particulier", projet:"logement", nom:"Rénovation énergétique du logement", financeur:"Programme national de rénovation", taux:.40, plafond:15000, modulable:true },
+  { id:"par-crea", cible:"particulier", projet:"creation", nom:"Aide à la création d'activité", financeur:"Région / réseau d'accompagnement", taux:.50, plafond:10000 },
+  { id:"par-mob", cible:"particulier", projet:"mobilite", nom:"Prime à la mobilité propre", financeur:"État / collectivités", taux:.30, plafond:5000, modulable:true },
+  { id:"par-etu", cible:"particulier", projet:"etudes", nom:"Bourse d'études et de mobilité internationale", financeur:"Union européenne / région", taux:.60, plafond:6000, modulable:true }
+];
+const kindOf = q => q === "particulier" ? "particulier" : q === "association" ? "association" : "entreprise";
+function applyQui() {
+  const k = kindOf($("qui").value);
+  document.querySelectorAll("#sim [data-kinds]").forEach(e => { e.style.display = e.dataset.kinds.split(",").includes(k) ? "" : "none"; });
+  $("projet").innerHTML = PROJETS[k].map(p => `<option value="${p[0]}">${p[1]}</option>`).join("");
+}
+$("qui").addEventListener("change", applyQui); applyQui();
+function taille(eff, ca) {
+  if (eff < 10 && ca <= 2e6) return "micro";
+  if (eff < 50 && ca <= 10e6) return "petite";
+  if (eff < 250 && ca <= 50e6) return "moyenne";
+  return "grande";
+}
+$("sim").addEventListener("submit", e => {
+  e.preventDefault();
+  const qui = $("qui").value, k = kindOf(qui);
+  const d = { qui, kind: k, pays: $("pays").value, secteur: $("secteur").value, situation: $("situation").value, effectif: +$("effectif").value || 0, ca: +$("ca").value || 0,
+    revenu: +$("revenu").value || 0, foyer: Math.max(1, +$("foyer").value || 1), familiale: qui === "familiale", projet: $("projet").value, budget: +$("budget").value || 0, minimis: +$("minimis").value || 0 };
+  const out = $("out");
+  const t = k === "entreprise" ? taille(d.effectif, d.ca) : null;
+  if (t === "grande") {
+    out.innerHTML = `<div class="form-card"><div class="alert show err">Votre entreprise dépasse les seuils PME de l'Union européenne (moins de 250 salariés et 50 M€ de chiffre d'affaires).</div><p class="muted">La plupart des subventions du portail sont réservées aux PME. Contactez-nous pour une analyse personnalisée.</p></div>`;
+    return;
+  }
+  // Particuliers : revenu par unité de consommation → modulation du taux d'aide.
+  const rpp = d.revenu / (1 + 0.5 * (d.foyer - 1));
+  const modul = rpp <= 15000 ? .20 : rpp <= 25000 ? .10 : rpp <= 40000 ? 0 : -.15;
+  const reste = Math.max(0, 300000 - d.minimis);
+  const bonus = t === "micro" ? 5 : t === "petite" ? 3 : 0;
+  const res = PROGRAMMES.filter(p => p.cible === k && (!p.familleSeulement || d.familiale)).map(p => {
+    const matche = p.projet === d.projet;
+    const taux = Math.min(.9, Math.max(.05, p.taux + (k === "particulier" && p.modulable ? modul : 0)));
+    let montant = Math.min(d.budget * taux, p.plafond);
+    if (p.minimis && k === "entreprise") montant = Math.min(montant, reste);
+    const score = Math.min(98, (matche ? 78 : 50) + bonus + (d.familiale && p.familleSeulement ? 8 : 0) + (k === "particulier" && p.modulable && modul > 0 ? 5 : 0));
+    return { ...p, taux, matche, montant: Math.round(montant), score };
+  }).sort((a, b) => (b.matche - a.matche) || b.montant - a.montant).slice(0, 4);
+  const best = res.filter(r => r.matche && r.montant > 0)[0] || res[0];
+  const tl = k === "particulier" ? "Particulier · " + esc(d.situation) : k === "association" ? "Association / organisation" : { micro: "Microentreprise", petite: "Petite entreprise", moyenne: "Moyenne entreprise" }[t] + (d.familiale ? " familiale" : "");
+  let html = `<div class="summary"><span style="color:#b6c3ea">${tl} · ${esc(d.pays)}</span><b>${best ? eur(best.montant) : "—"}</b><span>${best ? "d'aide maximale estimée pour votre projet" : "Aucune aide compatible estimée"}</span>
+    ${k === "particulier" ? `<div style="margin-top:.8rem;font-size:.85rem;color:#b6c3ea">Revenu par personne estimé : ${eur(Math.round(rpp))} — le taux d'aide est modulé selon vos ressources.</div>` : ""}
+    ${k === "entreprise" && d.minimis >= 300000 ? `<div class="alert show err" style="margin:1rem 0 0">Votre plafond « de minimis » est atteint : seules les aides hors de minimis restent possibles.</div>` : ""}</div>`;
+  html += res.map(r => `<article class="result"><div class="result-top">
+      <div><span class="tag">${r.matche ? "Correspond à votre projet" : "À explorer"}</span><h3 style="margin:.5rem 0 .1rem">${esc(r.nom)}</h3><span class="muted">${esc(r.financeur)}</span></div>
+      <div style="text-align:right"><div class="amount">${eur(r.montant)}</div><span class="muted">taux ${Math.round(r.taux * 100)} % · plafond ${eur(r.plafond)}</span></div></div>
+    <div class="bar" role="img" aria-label="Compatibilité ${r.score} %"><i style="width:${r.score}%"></i></div>
+    <div class="result-top"><span class="muted">Compatibilité estimée : <b>${r.score} %</b>${r.minimis && k === "entreprise" ? " · soumis au plafond de minimis" : ""}</span>
+    <button class="btn btn-primary" data-id="${r.id}">Demander cette aide</button></div></article>`).join("");
+  html += `<p class="disclaimer">Estimation indicative fondée sur des taux et plafonds génériques. L'éligibilité définitive dépend de l'appel à projets, de votre région et de l'instruction du dossier. Ceci ne constitue pas une promesse d'aide.</p>`;
+  out.innerHTML = html;
+  out.querySelectorAll("button[data-id]").forEach(b => b.onclick = () => {
+    const r = res.find(x => x.id === b.dataset.id);
+    sessionStorage.setItem("sim", JSON.stringify({ ...d, taille: t, programme: r.nom, programme_id: r.id, montant: r.montant }));
+    location.hash = "#/demande";
+  });
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ---------- Demande (assistant en 4 étapes) ---------- */
+$("f_pays").innerHTML = PAYS.map(p => `<option>${p}</option>`).join("");
+const FIELDS = ["nom","siret","pays","effectif","ca","contact","tel","titre","desc","debut","duree","emplois","prog","budget","montant","autres","type"];
+const steps = [...document.querySelectorAll(".wiz-step")], bars = [...document.querySelectorAll("#stepper div")];
+const reqFor = s => s === 0 ? ($("f_type").value === "particulier" ? ["nom","contact"] : ["nom","siret","contact"]) : s === 1 ? ["titre","desc"] : [];
+let step = 0, wizUser = null;
+const msgReq = $("msg-req");
+
+function saveDraft() {
+  if (!wizUser) return;
+  try { const d = {}; FIELDS.forEach(k => d[k] = $("f_" + k).value); localStorage.setItem("draft_" + wizUser, JSON.stringify(d)); } catch (e) {}
+}
+$("w").addEventListener("input", saveDraft);
+
+function applyType() {
+  const ty = $("f_type").value, p = ty === "particulier";
+  document.querySelectorAll("#w .only-org").forEach(e => { e.style.display = p ? "none" : ""; });
+  $("lbl-nom").textContent = p ? "Nom et prénom" : ty === "association" ? "Nom de l'association / organisation" : "Raison sociale";
+}
+$("f_type").addEventListener("change", () => { applyType(); saveDraft(); });
+async function initDemande() {
+  const first = wizUser !== CU.id;
+  if (first) {
+    wizUser = CU.id;
+    const m = CU.user_metadata || {};
+    $("f_nom").value = m.company || m.full_name || ""; $("f_contact").value = m.full_name || "";
+    if (m.country) $("f_pays").value = m.country; $("f_type").value = m.company_type || "pme";
+    try { const d = JSON.parse(localStorage.getItem("draft_" + CU.id) || "null");
+      if (d) { FIELDS.forEach(k => { if (d[k] !== undefined && d[k] !== "") $("f_" + k).value = d[k]; }); } } catch (e) {}
+    step = 0; hide(msgReq);
+  }
+  try { const sim = JSON.parse(sessionStorage.getItem("sim") || "null");
+    if (sim) {
+      $("f_pays").value = sim.pays; $("f_type").value = sim.qui; $("f_effectif").value = sim.kind === "particulier" ? "" : sim.effectif; $("f_ca").value = sim.kind === "particulier" ? "" : sim.ca;
+      $("f_prog").value = sim.programme; $("f_budget").value = sim.budget; $("f_montant").value = sim.montant;
+      sessionStorage.removeItem("sim"); step = 0; saveDraft();
+      show(msgReq, "info", "Formulaire pré-rempli depuis votre simulation : « " + sim.programme + " ».");
+    } } catch (e) {}
+  applyType(); renderStep(); loadMine();
+}
+function renderStep() {
+  steps.forEach((s, i) => s.classList.toggle("on", i === step));
+  bars.forEach((b, i) => { b.classList.toggle("on", i === step); b.classList.toggle("done", i < step); });
+  $("prev").style.visibility = step === 0 ? "hidden" : "visible";
+  $("next").textContent = step === 3 ? "Envoyer ma demande" : "Suivant →";
+  if (step === 3) {
+    const v = k => $("f_" + k).value || "—";
+    const rows = [["Demandeur", v("nom") + " (" + v("pays") + ")"], ["Immatriculation", v("siret")], ["Contact", v("contact")], ["Projet", v("titre")], ["Programme", v("prog")],
+      ["Budget total", $("f_budget").value ? eur(+$("f_budget").value) : "—"], ["Subvention demandée", $("f_montant").value ? eur(+$("f_montant").value) : "—"]];
+    $("recap").innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("");
+  }
+}
+$("prev").onclick = () => { step = Math.max(0, step - 1); renderStep(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("next").onclick = async () => {
+  if (step < 3) {
+    if (reqFor(step).some(k => !$("f_" + k).value.trim())) return show(msgReq, "err", "Merci de compléter les champs obligatoires de cette étape.");
+    hide(msgReq); step++; renderStep(); return window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (!$("f_ok").checked) return show(msgReq, "err", "Veuillez certifier l'exactitude des informations.");
+  if (!sb || !CU) return show(msgReq, "err", "Connexion indisponible. Reconnectez-vous puis réessayez.");
+  $("next").disabled = true; $("next").textContent = "Envoi…";
+  const payload = { owner_id: CU.id, statut: "soumise", type_demandeur: $("f_type").value, programme: $("f_prog").value || null,
+    montant_demande: +$("f_montant").value || null, budget_total: +$("f_budget").value || null,
+    entreprise: { nom: $("f_nom").value, siret: $("f_siret").value, pays: $("f_pays").value, effectif: +$("f_effectif").value || null, ca: +$("f_ca").value || null, contact: $("f_contact").value, tel: $("f_tel").value, type: $("f_type").value },
+    projet: { titre: $("f_titre").value, description: $("f_desc").value, debut: $("f_debut").value || null, duree_mois: +$("f_duree").value || null, emplois: +$("f_emplois").value || 0, autres_aides: +$("f_autres").value || 0, pieces: [...document.querySelectorAll(".piece:checked")].map(c => c.value) } };
+  const { data, error } = await sb.schema(CFG.DB_SCHEMA).from("demandes").insert(payload).select("reference").single();
+  $("next").disabled = false; $("next").textContent = "Envoyer ma demande";
+  if (error) return show(msgReq, "err", "Envoi impossible : " + error.message + " (schema.sql exécuté et schéma « " + CFG.DB_SCHEMA + " » exposé ?)");
+  try { localStorage.removeItem("draft_" + CU.id); } catch (e) {}
+  show(msgReq, "ok", "Demande envoyée. Référence : " + data.reference + ".");
+  step = 0; renderStep(); loadMine(); window.scrollTo({ top: 0, behavior: "smooth" });
+};
+async function loadMine() {
+  const box = $("mine");
+  if (!sb) { box.textContent = "Indisponible."; return; }
+  const { data, error } = await sb.schema(CFG.DB_SCHEMA).from("demandes").select("reference,programme,statut,montant_demande,created_at").order("created_at", { ascending: false }).limit(8);
+  if (error) { box.textContent = "Impossible de charger vos demandes."; return; }
+  if (!data.length) { box.textContent = "Aucune demande pour le moment."; return; }
+  const label = { brouillon: "Brouillon", soumise: "Soumise", en_instruction: "En instruction", acceptee: "Acceptée", refusee: "Refusée" };
+  box.innerHTML = data.map(d => `<div style="padding:.6rem 0;border-top:1px solid var(--line)"><b style="color:var(--navy)">${esc(d.reference)}</b> <span class="tag">${esc(label[d.statut] || d.statut)}</span><br><span style="font-size:.85rem">${esc(d.programme || "Programme non précisé")}${d.montant_demande ? " · " + eur(d.montant_demande) : ""}</span></div>`).join("");
+}
+
+/* ---------- Connexion ---------- */
+$("f-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("msg-login"), email = $("l_email").value.trim(), password = $("l_pwd").value;
+  if (!email || password.length < 8) return show(msg, "err", "Saisissez un e-mail valide et un mot de passe d'au moins 8 caractères.");
+  if (!sb) return show(msg, "err", "Connexion à Supabase indisponible. Vérifiez la configuration.");
+  const btn = $("l_btn"); btn.disabled = true; btn.textContent = "Connexion…";
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  btn.disabled = false; btn.textContent = "Se connecter";
+  if (error) return show(msg, "err", "E-mail ou mot de passe incorrect.");
+  if (((data.user && data.user.user_metadata) || {}).portal !== CFG.PORTAL_ID) {
+    await sb.auth.signOut();
+    return show(msg, "err", "Ce compte n'est pas inscrit sur le Portail Subventions. Créez un compte dédié.");
+  }
+  CU = data.user; $("f-login").reset(); hide(msg);
+  const next = sessionStorage.getItem("after_login") || "demande"; sessionStorage.removeItem("after_login");
+  location.hash = "#/" + next;
+});
+$("forgot").addEventListener("click", async e => {
+  e.preventDefault();
+  const msg = $("msg-login"), email = $("l_email").value.trim();
+  if (!email) return show(msg, "info", "Saisissez d'abord votre e-mail, puis cliquez à nouveau.");
+  if (!sb) return;
+  await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  show(msg, "ok", "Si ce compte existe, un e-mail de réinitialisation vient d'être envoyé.");
+});
+
+/* ---------- Inscription ---------- */
+function applySignupType() {
+  const ty = document.querySelector('input[name="type"]:checked').value;
+  $("fld-company").style.display = ty === "particulier" ? "none" : "";
+  $("lbl-company").textContent = ty === "association" ? "Nom de l'association / organisation" : "Nom de l'entreprise";
+  $("lbl-full").textContent = ty === "particulier" ? "Nom et prénom" : "Nom du responsable";
+}
+document.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener("change", applySignupType));
+applySignupType();
+$("s_country").innerHTML = '<option value="">Choisir…</option>' + PAYS.map(p => `<option>${p}</option>`).join("");
+$("f-signup").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("msg-signup"), v = id => $(id).value.trim(), type = document.querySelector('input[name="type"]:checked').value;
+  if ((type !== "particulier" && !v("s_company")) || !v("s_fullname") || !v("s_country") || !v("s_email")) return show(msg, "err", "Merci de remplir tous les champs.");
+  if ($("s_pwd").value.length < 8) return show(msg, "err", "Le mot de passe doit contenir au moins 8 caractères.");
+  if (!$("s_rgpd").checked) return show(msg, "err", "Vous devez accepter la politique de confidentialité.");
+  if (!sb) return show(msg, "err", "Connexion à Supabase indisponible. Vérifiez la configuration.");
+  const btn = $("s_btn"); btn.disabled = true; btn.textContent = "Création…";
+  const { data, error } = await sb.auth.signUp({ email: v("s_email"), password: $("s_pwd").value,
+    options: { emailRedirectTo: location.origin + location.pathname + "#/connexion",
+      data: { portal: CFG.PORTAL_ID, company: v("s_company"), full_name: v("s_fullname"), country: v("s_country"), company_type: type } } });
+  btn.disabled = false; btn.textContent = "Créer mon compte";
+  if (error) return show(msg, "err", /registered|already/i.test(error.message) ? "Cet e-mail est déjà utilisé. Utilisez un autre e-mail pour ce portail." : "Inscription impossible : " + error.message);
+  if (data.session) { CU = await getUser(); location.hash = "#/demande"; }
+  else { $("f-signup").reset(); show(msg, "ok", "Compte créé. Consultez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous."); }
+});
+
+/* ---------- Démarrage ---------- */
+if (sb) sb.auth.onAuthStateChange(() => setTimeout(async () => { CU = await getUser(); renderChrome(); }, 0));
+(async () => { CU = await getUser(); await route(); })();
+</script>
+</body>
+</html>
